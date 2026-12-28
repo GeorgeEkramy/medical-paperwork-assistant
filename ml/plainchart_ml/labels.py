@@ -1,0 +1,133 @@
+"""The ten kinds of identifying detail, and how each dataset's own names map onto them."""
+
+LABELS = ("O", "NAME", "DATE", "AGE", "PHONE", "EMAIL", "ID", "ADDRESS", "CITY", "ORG", "WEB")
+INDEX = {name: i for i, name in enumerate(LABELS)}
+
+# ai4privacy OpenPII. TITLE, TIME, SEX and GENDER are not identifiers on their own.
+OPENPII = {
+    "GIVENNAME": "NAME",
+    "SURNAME": "NAME",
+    "DATE": "DATE",
+    "AGE": "AGE",
+    "EMAIL": "EMAIL",
+    "TELEPHONENUM": "PHONE",
+    "STREET": "ADDRESS",
+    "BUILDINGNUM": "ADDRESS",
+    "ZIPCODE": "ADDRESS",
+    "CITY": "CITY",
+    "IDCARDNUM": "ID",
+    "PASSPORTNUM": "ID",
+    "TAXNUM": "ID",
+    "SOCIALNUM": "ID",
+    "DRIVERLICENSENUM": "ID",
+    "CREDITCARDNUMBER": "ID",
+    "ACCOUNTNUM": "ID",
+    "PASSWORD": "ID",  # nosec B105 - a kind of detail, not a password
+    "URL": "WEB",
+    "IPV4": "WEB",
+    "USERNAME": "WEB",
+    "ORGANISATION": "ORG",
+}
+
+# nvidia Nemotron-PII (English).
+NEMOTRON = {
+    "first_name": "NAME",
+    "last_name": "NAME",
+    "company_name": "ORG",
+    "date": "DATE",
+    "date_of_birth": "DATE",
+    "date_time": "DATE",
+    "age": "AGE",
+    "email": "EMAIL",
+    "phone_number": "PHONE",
+    "fax_number": "PHONE",
+    "street_address": "ADDRESS",
+    "postcode": "ADDRESS",
+    "coordinate": "ADDRESS",
+    "city": "CITY",
+    "county": "CITY",
+    "state": "CITY",
+    "url": "WEB",
+    "ipv4": "WEB",
+    "ipv6": "WEB",
+    "mac_address": "WEB",
+    "user_name": "WEB",
+    "http_cookie": "WEB",
+    "ssn": "ID",
+    "customer_id": "ID",
+    "employee_id": "ID",
+    "certificate_license_number": "ID",
+    "account_number": "ID",
+    "credit_debit_card": "ID",
+    "vehicle_identifier": "ID",
+    "license_plate": "ID",
+    "medical_record_number": "ID",
+    "bank_routing_number": "ID",
+    "health_plan_beneficiary_number": "ID",
+    "device_identifier": "ID",
+    "unique_id": "ID",
+    "tax_id": "ID",
+    "biometric_identifier": "ID",
+    "national_id": "ID",
+    "cvv": "ID",
+    "pin": "ID",
+    "password": "ID",  # nosec B105 - a kind of detail, not a password
+    "api_key": "ID",
+    "swift_bic": "ID",
+}
+
+# auren pii-shield (the Arabic file).
+SHIELD = {
+    "first_name": "NAME",
+    "full_name": "NAME",
+    "person": "NAME",
+    "last_name": "NAME",
+    "middle_name": "NAME",
+    "phone_number": "PHONE",
+    "email": "EMAIL",
+    "username": "WEB",
+    "url": "WEB",
+    "ip_address": "WEB",
+    "city": "CITY",
+    "state_or_region": "CITY",
+    "street_address": "ADDRESS",
+    "address": "ADDRESS",
+    "postal_code": "ADDRESS",
+    "date_of_birth": "DATE",
+    "transaction_date": "DATE",
+    "sensitive_date": "DATE",
+    "expiration_date": "DATE",
+    "document_date": "DATE",
+    "license_number": "ID",
+    "bank_account": "ID",
+    "account_number": "ID",
+    "card_number": "ID",
+    "iban": "ID",
+    "payment_card": "ID",
+    "secret": "ID",  # nosec B105 - a kind of detail, not a password
+    "password": "ID",  # nosec B105 - a kind of detail, not a password
+    "card_cvv": "ID",
+    "tax_id": "ID",
+    "access_token": "ID",  # nosec B105 - a kind of detail, not a password
+    "sensitive_account_id": "ID",
+    "account_id": "ID",
+    "government_id": "ID",
+    "national_id_number": "ID",
+    "tax_number": "ID",
+    "drivers_license_number": "ID",
+    "api_key": "ID",
+    "recovery_code": "ID",
+    "routing_number": "ID",
+}
+
+# The Taiwan synthetic clinical notes, used only as an outside test.
+TAIWAN = {
+    "NAME": "NAME",
+    "DOCTOR": "NAME",
+    "DATE": "DATE",
+    "HOSPITAL": "ORG",
+    "MRN": "ID",
+    "IDNO": "ID",
+    "PHONE": "PHONE",
+    "ADDRESS": "ADDRESS",
+}
