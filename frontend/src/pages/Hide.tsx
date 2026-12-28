@@ -46,6 +46,8 @@ export default function Hide() {
   const [error, setError] = useState<unknown>(null);
 
   const change = (text: string) => {
+    // Start the one-time download as soon as there is something to hide, not when the button is pressed.
+    if (text) void loadModel().catch(() => {}); // a failure is reported when the button is pressed
     setInput(text);
     setResult(null);
     setError(null);
