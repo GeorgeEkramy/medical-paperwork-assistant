@@ -16,7 +16,14 @@ const ORDERS = dates as Record<string, string>;
 const scriptOf = (text: string) =>
   /\p{Script=Arabic}/u.test(text) ? "arabic" : /\p{Script=Cyrillic}/u.test(text) ? "cyrillic" : /\p{Script=Devanagari}/u.test(text) ? "devanagari" : /\p{Script=Han}/u.test(text) ? "han" : "latin";
 
-const random = (below: number) => crypto.getRandomValues(new Uint32Array(1))[0]! % below;
+/** From 0 up to `below`, each equally likely: draws past the last whole round are thrown away. */
+const random = (below: number) => {
+  const whole = 2 ** 32 - (2 ** 32 % below);
+  let draw: number;
+  do draw = crypto.getRandomValues(new Uint32Array(1))[0]!;
+  while (draw >= whole);
+  return draw % below;
+};
 const two = (n: number) => String(n).padStart(2, "0");
 
 export class Redactor {
