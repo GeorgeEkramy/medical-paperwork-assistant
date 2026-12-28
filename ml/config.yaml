@@ -1,0 +1,24 @@
+seed: 7
+base_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2  # Apache-2.0
+base_revision: e8f8c211226b894fcb81acc59f3b34ba3efd5f42
+paths:
+  raw: data/raw
+  artifacts: artifacts/deid
+  work: data/work  # checkpoints and encoded windows, not in git
+vocabulary: 46000  # most used pieces of the training text, plus single characters of the ten scripts
+limits:
+  held_out: 500  # per dataset and language, for validation and for test
+  train:
+    openpii1m5: {en: 8000, zh: 3500, pt: 3000, other: 3800}
+    nemotron: 4500
+    piishield: 8000
+  # Hindi and Russian have no freely licensed public set, so they rely on these most.
+  generated: {hi: 5000, ru: 5000, ar: 3500, zh: 2500, pt: 2500, other: 2000}
+training:
+  epochs: 2
+  batch: 24
+  rate: 0.00008
+  head_rate: 0.001
+  threads: 8
+# Share of identifying letters and digits that each setting must hide on validation.
+targets: {balanced: 0.97, strict: 0.99}

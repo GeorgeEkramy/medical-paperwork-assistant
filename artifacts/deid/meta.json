@@ -1,0 +1,717 @@
+{
+ "trained": "2026-12-28",
+ "base_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+ "labels": [
+  "O",
+  "NAME",
+  "DATE",
+  "AGE",
+  "PHONE",
+  "EMAIL",
+  "ID",
+  "ADDRESS",
+  "CITY",
+  "ORG",
+  "WEB"
+ ],
+ "threshold": 0.9,
+ "thresholds": {
+  "balanced": 0.9,
+  "strict": 0.8
+ },
+ "documents": {
+  "train": 69241,
+  "val": 4071,
+  "test": 5312,
+  "taiwan": 1000
+ },
+ "training_windows": 84064,
+ "validation": {
+  "balanced": {
+   "documents": 4071,
+   "recall": 0.9853,
+   "precision": 0.9943,
+   "f2": 0.9871,
+   "documents_fully_hidden": 0.9106,
+   "recall_by_label": {
+    "ADDRESS": 0.9899,
+    "AGE": 0.9348,
+    "CITY": 0.9692,
+    "DATE": 0.9897,
+    "EMAIL": 0.9972,
+    "ID": 0.9716,
+    "NAME": 0.9942,
+    "ORG": 0.9739,
+    "PHONE": 0.9962,
+    "WEB": 0.9825
+   }
+  },
+  "strict": {
+   "documents": 4071,
+   "recall": 0.99,
+   "precision": 0.9927,
+   "f2": 0.9906,
+   "documents_fully_hidden": 0.9307,
+   "recall_by_label": {
+    "ADDRESS": 0.9941,
+    "AGE": 0.9576,
+    "CITY": 0.9773,
+    "DATE": 0.993,
+    "EMAIL": 0.9972,
+    "ID": 0.9813,
+    "NAME": 0.9958,
+    "ORG": 0.9831,
+    "PHONE": 0.9977,
+    "WEB": 0.9876
+   }
+  }
+ },
+ "results": {
+  "test": {
+   "balanced": {
+    "all": {
+     "documents": 5312,
+     "recall": 0.9774,
+     "precision": 0.9752,
+     "f2": 0.9769,
+     "documents_fully_hidden": 0.8505,
+     "recall_by_label": {
+      "ADDRESS": 0.9775,
+      "AGE": 0.9126,
+      "CITY": 0.9628,
+      "DATE": 0.9905,
+      "EMAIL": 0.9969,
+      "ID": 0.971,
+      "NAME": 0.9804,
+      "ORG": 0.947,
+      "PHONE": 0.9986,
+      "WEB": 0.9734
+     }
+    },
+    "by_language": {
+     "ar": {
+      "documents": 750,
+      "recall": 0.9214,
+      "precision": 0.9781,
+      "f2": 0.9322,
+      "documents_fully_hidden": 0.7333,
+      "recall_by_label": {
+       "ADDRESS": 0.9264,
+       "CITY": 0.9668,
+       "DATE": 0.9694,
+       "EMAIL": 1.0,
+       "ID": 0.8616,
+       "NAME": 0.8823,
+       "ORG": 0.9643,
+       "PHONE": 0.9995,
+       "WEB": 0.8072
+      }
+     },
+     "de": {
+      "documents": 544,
+      "recall": 0.994,
+      "precision": 0.9768,
+      "f2": 0.9905,
+      "documents_fully_hidden": 0.9228,
+      "recall_by_label": {
+       "ADDRESS": 0.9888,
+       "AGE": 0.9149,
+       "CITY": 0.9792,
+       "DATE": 1.0,
+       "EMAIL": 1.0,
+       "ID": 1.0,
+       "NAME": 0.9887,
+       "ORG": 0.9946,
+       "PHONE": 1.0
+      }
+     },
+     "en": {
+      "documents": 1250,
+      "recall": 0.9804,
+      "precision": 0.9888,
+      "f2": 0.9821,
+      "documents_fully_hidden": 0.864,
+      "recall_by_label": {
+       "ADDRESS": 0.9746,
+       "AGE": 0.8931,
+       "CITY": 0.957,
+       "DATE": 0.9762,
+       "EMAIL": 0.991,
+       "ID": 0.9964,
+       "NAME": 0.9891,
+       "ORG": 0.9323,
+       "PHONE": 0.9969,
+       "WEB": 0.9883
+      }
+     },
+     "es": {
+      "documents": 485,
+      "recall": 0.9944,
+      "precision": 0.9766,
+      "f2": 0.9908,
+      "documents_fully_hidden": 0.934,
+      "recall_by_label": {
+       "ADDRESS": 0.9924,
+       "AGE": 0.9079,
+       "CITY": 0.9409,
+       "DATE": 0.997,
+       "EMAIL": 1.0,
+       "ID": 1.0,
+       "NAME": 0.9939,
+       "ORG": 1.0,
+       "PHONE": 1.0
+      }
+     },
+     "fr": {
+      "documents": 567,
+      "recall": 0.9868,
+      "precision": 0.9971,
+      "f2": 0.9889,
+      "documents_fully_hidden": 0.8889,
+      "recall_by_label": {
+       "ADDRESS": 0.9795,
+       "AGE": 0.9497,
+       "CITY": 0.9798,
+       "DATE": 0.9986,
+       "EMAIL": 0.9992,
+       "ID": 0.9994,
+       "NAME": 0.991,
+       "ORG": 0.9344,
+       "PHONE": 1.0
+      }
+     },
+     "hi": {
+      "documents": 250,
+      "recall": 0.9918,
+      "precision": 0.8064,
+      "f2": 0.9482,
+      "documents_fully_hidden": 0.908,
+      "recall_by_label": {
+       "DATE": 1.0,
+       "EMAIL": 1.0,
+       "ID": 1.0,
+       "NAME": 0.9758,
+       "ORG": 1.0,
+       "PHONE": 1.0
+      }
+     },
+     "it": {
+      "documents": 438,
+      "recall": 0.9946,
+      "precision": 0.9922,
+      "f2": 0.9941,
+      "documents_fully_hidden": 0.9338,
+      "recall_by_label": {
+       "ADDRESS": 0.9845,
+       "AGE": 0.8629,
+       "CITY": 0.9446,
+       "DATE": 0.9954,
+       "EMAIL": 0.9997,
+       "ID": 0.9977,
+       "NAME": 0.9962,
+       "ORG": 1.0,
+       "PHONE": 1.0
+      }
+     },
+     "pt": {
+      "documents": 358,
+      "recall": 0.9284,
+      "precision": 0.9942,
+      "f2": 0.9408,
+      "documents_fully_hidden": 0.6006,
+      "recall_by_label": {
+       "ADDRESS": 0.978,
+       "AGE": 0.9178,
+       "CITY": 0.9767,
+       "DATE": 1.0,
+       "EMAIL": 1.0,
+       "ID": 0.8375,
+       "NAME": 0.9865,
+       "ORG": 0.71,
+       "PHONE": 1.0
+      }
+     },
+     "ru": {
+      "documents": 250,
+      "recall": 0.9763,
+      "precision": 0.9523,
+      "f2": 0.9714,
+      "documents_fully_hidden": 0.728,
+      "recall_by_label": {
+       "DATE": 1.0,
+       "EMAIL": 0.9947,
+       "ID": 0.877,
+       "NAME": 0.9922,
+       "ORG": 0.9675,
+       "PHONE": 0.9881
+      }
+     },
+     "zh": {
+      "documents": 420,
+      "recall": 0.9967,
+      "precision": 0.9916,
+      "f2": 0.9957,
+      "documents_fully_hidden": 0.9429,
+      "recall_by_label": {
+       "ADDRESS": 0.9759,
+       "AGE": 0.9802,
+       "CITY": 0.9964,
+       "DATE": 0.9975,
+       "EMAIL": 1.0,
+       "ID": 1.0,
+       "NAME": 0.9876,
+       "ORG": 0.9993,
+       "PHONE": 1.0
+      }
+     }
+    },
+    "by_source": {
+     "generated": {
+      "documents": 2500,
+      "recall": 0.9758,
+      "precision": 0.9588,
+      "f2": 0.9724,
+      "documents_fully_hidden": 0.834,
+      "recall_by_label": {
+       "DATE": 0.9984,
+       "EMAIL": 0.9992,
+       "ID": 0.9422,
+       "NAME": 0.9773,
+       "ORG": 0.9561,
+       "PHONE": 0.9988
+      }
+     },
+     "nemotron": {
+      "documents": 500,
+      "recall": 0.9681,
+      "precision": 0.9843,
+      "f2": 0.9713,
+      "documents_fully_hidden": 0.782,
+      "recall_by_label": {
+       "ADDRESS": 0.9717,
+       "AGE": 0.8085,
+       "CITY": 0.9382,
+       "DATE": 0.9408,
+       "EMAIL": 0.9827,
+       "ID": 0.9951,
+       "NAME": 0.9805,
+       "ORG": 0.8651,
+       "PHONE": 0.9926,
+       "WEB": 0.9883
+      }
+     },
+     "openpii1m5": {
+      "documents": 1812,
+      "recall": 0.9905,
+      "precision": 0.9971,
+      "f2": 0.9918,
+      "documents_fully_hidden": 0.8974,
+      "recall_by_label": {
+       "ADDRESS": 0.9818,
+       "AGE": 0.921,
+       "CITY": 0.9667,
+       "DATE": 0.9982,
+       "EMAIL": 0.9999,
+       "ID": 0.999,
+       "NAME": 0.9879,
+       "PHONE": 0.9995
+      }
+     },
+     "piishield": {
+      "documents": 500,
+      "recall": 0.913,
+      "precision": 0.9659,
+      "f2": 0.9231,
+      "documents_fully_hidden": 0.832,
+      "recall_by_label": {
+       "ADDRESS": 0.9264,
+       "CITY": 0.9668,
+       "DATE": 0.9044,
+       "EMAIL": 1.0,
+       "ID": 0.8578,
+       "NAME": 0.9758,
+       "PHONE": 0.9982,
+       "WEB": 0.8072
+      }
+     }
+    }
+   },
+   "strict": {
+    "all": {
+     "documents": 5312,
+     "recall": 0.9839,
+     "precision": 0.9699,
+     "f2": 0.981,
+     "documents_fully_hidden": 0.888,
+     "recall_by_label": {
+      "ADDRESS": 0.9834,
+      "AGE": 0.9404,
+      "CITY": 0.9734,
+      "DATE": 0.9943,
+      "EMAIL": 0.9969,
+      "ID": 0.984,
+      "NAME": 0.9854,
+      "ORG": 0.9573,
+      "PHONE": 0.9996,
+      "WEB": 0.9825
+     }
+    },
+    "by_language": {
+     "ar": {
+      "documents": 750,
+      "recall": 0.9498,
+      "precision": 0.9708,
+      "f2": 0.9539,
+      "documents_fully_hidden": 0.8053,
+      "recall_by_label": {
+       "ADDRESS": 0.9602,
+       "CITY": 0.9782,
+       "DATE": 0.9949,
+       "EMAIL": 1.0,
+       "ID": 0.9271,
+       "NAME": 0.906,
+       "ORG": 0.9769,
+       "PHONE": 1.0,
+       "WEB": 0.8764
+      }
+     },
+     "de": {
+      "documents": 544,
+      "recall": 0.9957,
+      "precision": 0.9745,
+      "f2": 0.9914,
+      "documents_fully_hidden": 0.9467,
+      "recall_by_label": {
+       "ADDRESS": 0.9894,
+       "AGE": 0.9521,
+       "CITY": 0.9817,
+       "DATE": 1.0,
+       "EMAIL": 1.0,
+       "ID": 1.0,
+       "NAME": 0.9915,
+       "ORG": 0.9981,
+       "PHONE": 1.0
+      }
+     },
+     "en": {
+      "documents": 1250,
+      "recall": 0.9855,
+      "precision": 0.9864,
+      "f2": 0.9857,
+      "documents_fully_hidden": 0.9,
+      "recall_by_label": {
+       "ADDRESS": 0.9825,
+       "AGE": 0.9406,
+       "CITY": 0.9698,
+       "DATE": 0.9812,
+       "EMAIL": 0.9912,
+       "ID": 0.9976,
+       "NAME": 0.992,
+       "ORG": 0.9486,
+       "PHONE": 0.9991,
+       "WEB": 0.992
+      }
+     },
+     "es": {
+      "documents": 485,
+      "recall": 0.9956,
+      "precision": 0.9727,
+      "f2": 0.991,
+      "documents_fully_hidden": 0.9464,
+      "recall_by_label": {
+       "ADDRESS": 0.9938,
+       "AGE": 0.9145,
+       "CITY": 0.9585,
+       "DATE": 0.9979,
+       "EMAIL": 1.0,
+       "ID": 1.0,
+       "NAME": 0.9946,
+       "ORG": 1.0,
+       "PHONE": 1.0
+      }
+     },
+     "fr": {
+      "documents": 567,
+      "recall": 0.9896,
+      "precision": 0.9955,
+      "f2": 0.9907,
+      "documents_fully_hidden": 0.9118,
+      "recall_by_label": {
+       "ADDRESS": 0.9826,
+       "AGE": 0.9497,
+       "CITY": 0.9798,
+       "DATE": 1.0,
+       "EMAIL": 0.9992,
+       "ID": 0.9994,
+       "NAME": 0.9921,
+       "ORG": 0.9514,
+       "PHONE": 1.0
+      }
+     },
+     "hi": {
+      "documents": 250,
+      "recall": 0.9948,
+      "precision": 0.7901,
+      "f2": 0.9458,
+      "documents_fully_hidden": 0.94,
+      "recall_by_label": {
+       "DATE": 1.0,
+       "EMAIL": 1.0,
+       "ID": 1.0,
+       "NAME": 0.9847,
+       "ORG": 1.0,
+       "PHONE": 1.0
+      }
+     },
+     "it": {
+      "documents": 438,
+      "recall": 0.9958,
+      "precision": 0.9899,
+      "f2": 0.9946,
+      "documents_fully_hidden": 0.9498,
+      "recall_by_label": {
+       "ADDRESS": 0.9845,
+       "AGE": 0.9194,
+       "CITY": 0.9559,
+       "DATE": 0.998,
+       "EMAIL": 0.9997,
+       "ID": 0.9977,
+       "NAME": 0.997,
+       "ORG": 1.0,
+       "PHONE": 1.0
+      }
+     },
+     "pt": {
+      "documents": 358,
+      "recall": 0.942,
+      "precision": 0.9907,
+      "f2": 0.9514,
+      "documents_fully_hidden": 0.6508,
+      "recall_by_label": {
+       "ADDRESS": 0.978,
+       "AGE": 0.9178,
+       "CITY": 1.0,
+       "DATE": 1.0,
+       "EMAIL": 1.0,
+       "ID": 0.8895,
+       "NAME": 0.9926,
+       "ORG": 0.7439,
+       "PHONE": 1.0
+      }
+     },
+     "ru": {
+      "documents": 250,
+      "recall": 0.9888,
+      "precision": 0.924,
+      "f2": 0.9751,
+      "documents_fully_hidden": 0.852,
+      "recall_by_label": {
+       "DATE": 1.0,
+       "EMAIL": 0.9947,
+       "ID": 0.9592,
+       "NAME": 0.9994,
+       "ORG": 0.9756,
+       "PHONE": 0.9965
+      }
+     },
+     "zh": {
+      "documents": 420,
+      "recall": 0.9978,
+      "precision": 0.9907,
+      "f2": 0.9963,
+      "documents_fully_hidden": 0.9524,
+      "recall_by_label": {
+       "ADDRESS": 0.9822,
+       "AGE": 0.9802,
+       "CITY": 1.0,
+       "DATE": 0.9995,
+       "EMAIL": 1.0,
+       "ID": 1.0,
+       "NAME": 0.9894,
+       "ORG": 1.0,
+       "PHONE": 1.0
+      }
+     }
+    },
+    "by_source": {
+     "generated": {
+      "documents": 2500,
+      "recall": 0.9823,
+      "precision": 0.95,
+      "f2": 0.9757,
+      "documents_fully_hidden": 0.872,
+      "recall_by_label": {
+       "DATE": 0.999,
+       "EMAIL": 0.9992,
+       "ID": 0.9698,
+       "NAME": 0.983,
+       "ORG": 0.964,
+       "PHONE": 0.9996
+      }
+     },
+     "nemotron": {
+      "documents": 500,
+      "recall": 0.9755,
+      "precision": 0.9818,
+      "f2": 0.9768,
+      "documents_fully_hidden": 0.828,
+      "recall_by_label": {
+       "ADDRESS": 0.9817,
+       "AGE": 0.9149,
+       "CITY": 0.9471,
+       "DATE": 0.9521,
+       "EMAIL": 0.9831,
+       "ID": 0.9964,
+       "NAME": 0.9856,
+       "ORG": 0.8976,
+       "PHONE": 0.9983,
+       "WEB": 0.992
+      }
+     },
+     "openpii1m5": {
+      "documents": 1812,
+      "recall": 0.993,
+      "precision": 0.9964,
+      "f2": 0.9937,
+      "documents_fully_hidden": 0.9222,
+      "recall_by_label": {
+       "ADDRESS": 0.9852,
+       "AGE": 0.9424,
+       "CITY": 0.9775,
+       "DATE": 0.9998,
+       "EMAIL": 0.9999,
+       "ID": 0.9993,
+       "NAME": 0.9901,
+       "PHONE": 0.9998
+      }
+     },
+     "piishield": {
+      "documents": 500,
+      "recall": 0.9534,
+      "precision": 0.9578,
+      "f2": 0.9543,
+      "documents_fully_hidden": 0.904,
+      "recall_by_label": {
+       "ADDRESS": 0.9602,
+       "CITY": 0.9782,
+       "DATE": 0.9878,
+       "EMAIL": 1.0,
+       "ID": 0.9187,
+       "NAME": 0.9928,
+       "PHONE": 1.0,
+       "WEB": 0.8764
+      }
+     }
+    }
+   }
+  },
+  "taiwan": {
+   "balanced": {
+    "all": {
+     "documents": 1000,
+     "recall": 0.9327,
+     "precision": 0.8699,
+     "f2": 0.9195,
+     "documents_fully_hidden": 0.462,
+     "recall_by_label": {
+      "ADDRESS": 0.9944,
+      "DATE": 0.9401,
+      "ID": 0.9975,
+      "NAME": 0.9223,
+      "ORG": 0.623,
+      "PHONE": 0.9962
+     }
+    },
+    "by_language": {
+     "zh": {
+      "documents": 1000,
+      "recall": 0.9327,
+      "precision": 0.8699,
+      "f2": 0.9195,
+      "documents_fully_hidden": 0.462,
+      "recall_by_label": {
+       "ADDRESS": 0.9944,
+       "DATE": 0.9401,
+       "ID": 0.9975,
+       "NAME": 0.9223,
+       "ORG": 0.623,
+       "PHONE": 0.9962
+      }
+     }
+    },
+    "by_source": {
+     "taiwan": {
+      "documents": 1000,
+      "recall": 0.9327,
+      "precision": 0.8699,
+      "f2": 0.9195,
+      "documents_fully_hidden": 0.462,
+      "recall_by_label": {
+       "ADDRESS": 0.9944,
+       "DATE": 0.9401,
+       "ID": 0.9975,
+       "NAME": 0.9223,
+       "ORG": 0.623,
+       "PHONE": 0.9962
+      }
+     }
+    }
+   },
+   "strict": {
+    "all": {
+     "documents": 1000,
+     "recall": 0.9514,
+     "precision": 0.8458,
+     "f2": 0.9282,
+     "documents_fully_hidden": 0.554,
+     "recall_by_label": {
+      "ADDRESS": 0.998,
+      "DATE": 0.9547,
+      "ID": 0.9992,
+      "NAME": 0.9446,
+      "ORG": 0.727,
+      "PHONE": 0.9988
+     }
+    },
+    "by_language": {
+     "zh": {
+      "documents": 1000,
+      "recall": 0.9514,
+      "precision": 0.8458,
+      "f2": 0.9282,
+      "documents_fully_hidden": 0.554,
+      "recall_by_label": {
+       "ADDRESS": 0.998,
+       "DATE": 0.9547,
+       "ID": 0.9992,
+       "NAME": 0.9446,
+       "ORG": 0.727,
+       "PHONE": 0.9988
+      }
+     }
+    },
+    "by_source": {
+     "taiwan": {
+      "documents": 1000,
+      "recall": 0.9514,
+      "precision": 0.8458,
+      "f2": 0.9282,
+      "documents_fully_hidden": 0.554,
+      "recall_by_label": {
+       "ADDRESS": 0.998,
+       "DATE": 0.9547,
+       "ID": 0.9992,
+       "NAME": 0.9446,
+       "ORG": 0.727,
+       "PHONE": 0.9988
+      }
+     }
+    }
+   }
+  }
+ },
+ "sha256": {
+  "model.onnx": "39bb9080a1a1c57a7cd150927ab96da1c018ff7fd4cb972b2162df39776bb77d",
+  "vocab.json": "20c70a51ac1bc5bb91eea07b354b9f49326204acafb2b9577c8b63f123c6669e"
+ }
+}
