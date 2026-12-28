@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    versioning-strategy: increase-if-necessary # these are lower bounds: keep them as wide as works
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+    groups:
+      web:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: typescript # typescript-eslint does not support 7 yet
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: terraform
+    directories: [/infra/aws, /infra/azure, /infra/gcp]
+    schedule:
+      interval: monthly
+  - package-ecosystem: docker
+    directories: [/, /deploy/docker]
+    schedule:
+      interval: weekly
