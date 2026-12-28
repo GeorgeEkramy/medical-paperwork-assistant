@@ -1,0 +1,30 @@
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
+WORKDIR /app
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY frontend ./
+# The app shares its rule tables with the server and ships the model.
+COPY ml/plainchart_ml/*.json ../ml/plainchart_ml/
+COPY artifacts/deid ../artifacts/deid
+RUN npm run build
+
+FROM nginx:1.31.0-alpine-slim@sha256:241b0d0fe06250e026e7a35a008d022c9a1d3bec19442d65cc33b84d0b5dd64d
+# Apply fixes released since the base image was built.
+RUN apk upgrade --no-cache
+COPY deploy/nginx/nginx.conf /etc/nginx/nginx.conf
+# The template is rendered to /tmp so the root filesystem can stay read-only.
+ENV API_UPSTREAM="api:8000 resolve" \
+    TRUSTED_PROXY_CIDR=127.0.0.1/32 \
+    EDGE_RATE=30r/s \
+    REAL_IP_HEADER=X-Forwarded-For \
+    FRONT_DOOR_ID=any \
+    NGINX_ENVSUBST_OUTPUT_DIR=/tmp \
+    NGINX_ENVSUBST_FILTER="^(API_UPSTREAM|TRUSTED_PROXY_CIDR|EDGE_RATE|REAL_IP_HEADER|FRONT_DOOR_ID)\$"
+# The nginx user; numeric so orchestrators can verify it is not root.
+USER 101:101
+COPY deploy/nginx/default.conf.template /etc/nginx/templates/default.conf.template
+COPY deploy/nginx/security-headers.conf /etc/nginx/snippets/security-headers.conf
+COPY --from=build /app/dist /usr/share/nginx/html
+VOLUME ["/tmp"]
+EXPOSE 8080
+HEALTHCHECK --interval=10s --timeout=5s --retries=3 CMD ["wget", "-qO-", "http://127.0.0.1:8080/healthz"]
