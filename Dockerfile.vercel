@@ -1,0 +1,40 @@
+# One container with the web app and the API, for hosting on Vercel (or any host that runs a Dockerfile).
+# The images in deploy/docker/ are the ones for real deployments: several replicas behind nginx.
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS web
+WORKDIR /app
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY frontend ./
+# The app shares its rule tables with the server and ships the model.
+COPY ml/plainchart_ml/*.json ../ml/plainchart_ml/
+COPY artifacts/deid ../artifacts/deid
+RUN npm run build
+
+FROM python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f AS build
+WORKDIR /src
+COPY pyproject.toml README.md LICENSE ./
+COPY ml ml
+COPY backend backend
+RUN python -m venv /venv \
+    && /venv/bin/pip install --no-cache-dir . \
+    && /venv/bin/pip uninstall --yes pip
+
+FROM python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+RUN python -m pip uninstall --yes pip
+COPY --from=build /venv /venv
+COPY artifacts /srv/artifacts
+COPY --from=web /app/dist /srv/web
+ENV PATH=/venv/bin:$PATH \
+    PLAINCHART_ENVIRONMENT=production \
+    PLAINCHART_ARTIFACTS_DIR=/srv/artifacts \
+    PLAINCHART_STATIC_DIR=/srv/web \
+    PLAINCHART_CORS_ORIGINS="[]" \
+    PLAINCHART_RATE_LIMIT_STORAGE=database \
+    PORT=8000 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+USER 10001:10001
+WORKDIR /srv
+EXPOSE 8000
+# DATABASE_URL is what hosted databases set. Without one, data lives in a file that goes when the host sleeps.
+CMD ["sh", "-c", "export PLAINCHART_DATABASE_URL=\"${PLAINCHART_DATABASE_URL:-${DATABASE_URL:-sqlite:////tmp/plainchart.db}}\"; exec uvicorn --factory app.main:create_app --host 0.0.0.0 --port $PORT --proxy-headers --no-server-header --no-access-log --timeout-graceful-shutdown 20"]
