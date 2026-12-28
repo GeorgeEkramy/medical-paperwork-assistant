@@ -9,15 +9,16 @@ export interface Meta {
   thresholds: Record<"balanced" | "strict", number>;
   labels: string[];
   sha256: Record<string, string>;
+  bytes: Record<string, number>;
 }
 export type Ask = { id: number } & ({ type: "load" } | { type: "find"; text: string; strictness: "balanced" | "strict" });
 
 let ready: Promise<{ session: ort.InferenceSession; tokenizer: Tokenizer; meta: Meta }> | null = null;
 
-async function fetched(url: string, progress?: (done: number, total: number) => void): Promise<Uint8Array> {
+// `size` is the file's own size: a server that compresses on the way does not say it.
+async function fetched(url: string, size = 0, progress?: (share: number) => void): Promise<Uint8Array> {
   const response = await fetch(url);
   if (!response.ok || !response.body) throw new Error(`download ${response.status}`);
-  const total = Number(response.headers.get("Content-Length")) || 0;
   const reader = response.body.getReader();
   const parts: Uint8Array[] = [];
   let done = 0;
@@ -26,7 +27,7 @@ async function fetched(url: string, progress?: (done: number, total: number) => 
     if (next.done) break;
     parts.push(next.value);
     done += next.value.length;
-    progress?.(done, total);
+    if (size) progress?.(Math.min(done / size, 1));
   }
   const out = new Uint8Array(done);
   parts.reduce((at, part) => (out.set(part, at), at + part.length), 0);
@@ -39,7 +40,7 @@ async function load(id: number) {
   const version = (name: string) => `/model/${name}?v=${meta.sha256[name]!.slice(0, 16)}`;
   const [vocab, bytes] = await Promise.all([
     json<[string, number][]>(version("vocab.json")),
-    fetched(version("model.onnx"), (done, total) => postMessage({ id, progress: total ? done / total : 0 })),
+    fetched(version("model.onnx"), meta.bytes["model.onnx"], (progress) => postMessage({ id, progress })),
   ]);
   // Several cores need cross-origin isolation, which the server's headers give.
   ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;

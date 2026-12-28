@@ -710,6 +710,10 @@
    }
   }
  },
+ "bytes": {
+  "model.onnx": 42195376,
+  "vocab.json": 1076268
+ },
  "sha256": {
   "model.onnx": "39bb9080a1a1c57a7cd150927ab96da1c018ff7fd4cb972b2162df39776bb77d",
   "vocab.json": "20c70a51ac1bc5bb91eea07b354b9f49326204acafb2b9577c8b63f123c6669e"

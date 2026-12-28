@@ -351,6 +351,7 @@ def evaluate(out: Path, splits: dict, config: dict, tokenizer: Tokenizer, window
         "training_windows": windows_used,
         "validation": {name: r for name, (_, r) in thresholds.items()},
         "results": results,
+        "bytes": {name: (out / name).stat().st_size for name in ("model.onnx", "vocab.json")},
         "sha256": {
             name: hashlib.sha256((out / name).read_bytes()).hexdigest()
             for name in ("model.onnx", "vocab.json")
