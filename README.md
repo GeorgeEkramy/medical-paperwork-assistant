@@ -13,6 +13,11 @@ and every page has a *Try an example* button.
 > **Not a medical device and not a certified de-identification tool.** A research demonstration trained on
 > made-up text. Read every result yourself before you share it or act on it.
 
+![A walkthrough of PlainChart: the details in a made-up discharge note are found and hidden, the same paper is explained as medicines by time of day with a warning to ask about, a bill's repeated charge and wrong sum are listed with a letter to send, the measured figures are shown, and the explanation is read in Arabic in the dark theme](docs/demo.webp)
+
+[The same in full quality (MP4, about a minute)](docs/demo.mp4). Recorded from the live site by
+[`deploy/record_demo.py`](deploy/record_demo.py); record it again when the app changes.
+
 ![A discharge note with names, numbers and dates marked, beside the text that is safe to share](docs/screenshots/hide.png)
 
 | The day's medicines | What changed since before | Checking a bill | In Arabic, on a phone |
@@ -283,6 +288,7 @@ PYTHONPATH=backend:ml pytest
 cd frontend && npx tsc --noEmit && npx eslint . && npx vitest run
 python deploy/smoke_test.py http://localhost:8080      # a running site, over HTTP
 python deploy/a11y_audit.py http://localhost:8080 frontend/node_modules/axe-core/axe.min.js
+python deploy/record_demo.py   # record the README's video from the live site
 ```
 
 ## Limits
