@@ -27,3 +27,7 @@ updates:
     directories: [/, /deploy/docker]
     schedule:
       interval: weekly
+    ignore:
+      # The images run the Python that CI tests; move both together. Patch releases and digests still come in.
+      - dependency-name: python
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
